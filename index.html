@@ -429,47 +429,65 @@
     input[type="checkbox"] {
       -webkit-appearance: none !important;
       appearance: none !important;
+      position: relative !important;
+      width: 18px !important;
+      height: 18px !important;
+      min-width: 18px !important;
+      min-height: 18px !important;
       border-radius: 9999px !important;
-      border: 1.75px solid rgba(148, 163, 184, 0.8) !important;
-      background-color: rgba(255, 255, 255, 0.92) !important;
-      display: inline-grid !important;
-      place-content: center !important;
+      border: 2px solid #64748b !important;
+      background: #ffffff !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
       flex-shrink: 0 !important;
       cursor: pointer !important;
-      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14) !important;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease !important;
     }
     #settings-modal input[type="checkbox"] {
-      background-color: rgba(15, 32, 66, 0.85) !important;
-      border-color: rgba(251, 191, 36, 0.52) !important;
+      background: #081226 !important;
+      border: 2px solid rgba(251, 191, 36, 0.85) !important;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(251, 191, 36, 0.18) !important;
     }
     input[type="checkbox"]:hover {
-      border-color: #2563eb !important;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+      border-color: #1d4ed8 !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.24) !important;
+      transform: scale(1.05);
+    }
+    input[type="checkbox"]::after {
+      content: "";
+      display: none;
+      width: 5px;
+      height: 9px;
+      border-right: 2.5px solid #ffffff;
+      border-bottom: 2.5px solid #ffffff;
+      transform: rotate(42deg) translate(-0.5px, -1px);
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+    }
+    input[type="checkbox"]:checked::after {
+      display: block;
     }
     input[type="checkbox"]:checked {
-      background-color: #2563eb !important;
-      border-color: #2563eb !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 8.3l2.6 2.6L12.2 5.2' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-      background-size: 72% 72% !important;
-      background-position: center !important;
-      background-repeat: no-repeat !important;
-      box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.55) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%) !important;
+      border-color: #60a5fa !important;
+      box-shadow: 0 3px 10px -2px rgba(30, 64, 175, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
     }
     input[type="checkbox"].accent-emerald-700:checked,
     input[type="checkbox"].accent-emerald-600:checked {
-      background-color: #059669 !important;
-      border-color: #059669 !important;
-      box-shadow: 0 2px 8px -2px rgba(5, 150, 105, 0.55) !important;
+      background: linear-gradient(135deg, #10b981 0%, #065f46 100%) !important;
+      border-color: #34d399 !important;
+      box-shadow: 0 3px 10px -2px rgba(5, 150, 105, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
     }
     input[type="checkbox"].accent-red-600:checked {
-      background-color: #dc2626 !important;
-      border-color: #dc2626 !important;
-      box-shadow: 0 2px 8px -2px rgba(220, 38, 38, 0.55) !important;
+      background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%) !important;
+      border-color: #f87171 !important;
+      box-shadow: 0 3px 10px -2px rgba(220, 38, 38, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
     }
     input[type="checkbox"].accent-blue-700:checked {
-      background-color: #1d4ed8 !important;
-      border-color: #1d4ed8 !important;
-      box-shadow: 0 2px 8px -2px rgba(29, 78, 216, 0.55) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%) !important;
+      border-color: #60a5fa !important;
+      box-shadow: 0 3px 10px -2px rgba(29, 78, 216, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
     }
 
     .glass-header {
@@ -2924,7 +2942,7 @@
         </div>
 
         <!-- Course Overview & Topics Learned (+ / - Unlimited) -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <div id="owner-password-change-card" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
           <p class="text-xs font-extrabold uppercase tracking-wider text-navy-800 flex items-center gap-1.5">
             <i data-lucide="book-open" class="w-4 h-4 text-navy-700"></i>
             <span>Course Overview &amp; Topics Learned</span>
@@ -3460,6 +3478,7 @@
                   </label>
                   <img id="owner-sig-preview" src="" alt="Owner Sig" class="hidden h-8 max-w-[90px] object-contain rounded-lg border border-amber-200 bg-white px-1.5" />
                   <button id="btn-save-owner-profile" type="button" class="h-8 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-[11px] font-bold whitespace-nowrap cursor-pointer">Save Owner Profile</button>
+                  <button id="btn-jump-owner-pass" type="button" onclick="const c=document.getElementById('owner-password-change-card');if(c){c.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>document.getElementById('input-old-admin-pass')?.focus(),300);}" class="h-8 px-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/50 text-amber-200 text-[11px] font-bold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"><i data-lucide="key-round" class="w-3.5 h-3.5"></i><span>Change Password</span></button>
                 </div>
               </div>
             </div>
@@ -3739,7 +3758,7 @@
           <div class="flex items-center justify-between">
             <p class="text-xs font-extrabold uppercase tracking-wider text-navy-800 flex items-center gap-1.5">
               <i data-lucide="key-round" class="w-4 h-4 text-gold-600"></i>
-              <span>Change Admin Password</span>
+              <span>Change Owner Password</span>
             </p>
             <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
               <input id="setting-require-lock" type="checkbox" class="w-4 h-4 accent-navy-800" />
@@ -3749,7 +3768,7 @@
           <div class="space-y-2">
             <input id="input-old-admin-pass" type="password" placeholder="Previous (Current) Password" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="input-new-admin-pass" type="password" placeholder="New Admin Password" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white" />
+              <input id="input-new-admin-pass" type="password" placeholder="New Owner Password" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white" />
               <input id="input-confirm-admin-pass" type="password" placeholder="Confirm New Password" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white" />
             </div>
           </div>
@@ -6088,8 +6107,8 @@
       const DEFAULT_SITE_CONTENT = {"about":{"who":"Prime Tech is a specialized technical training institute dedicated to practical electrical engineering, industrial automation, and modern engineering software skills.","work":"We deliver hands-on training in PLC programming, VFD & motor control, AutoCAD electrical design, substation engineering, and real-world project assessments with QR-verified certification.","goal":"Our mission is to bridge the gap between academic theory and industrial practice, empowering students to build job-ready technical careers."},"courses":[{"id":"crs_1","title":"Industrial Automation & PLC Programming","topics":["PLC Ladder Logic & Wiring","VFD (Variable Frequency Drive) Control","HMI & SCADA Interfacing","Motor Control & Relay Logic","Industrial Sensor Integration"],"pdfs":[{"title":"Automation & PLC Module Syllabus","pdf":null}]},{"id":"crs_2","title":"Electrical Installation & Substation Design","topics":["Single & Three-Phase Wiring","Substation Layout & Switchgear","Transformer & Busbar Protection","AutoCAD Electrical Drawing","Power Factor & Load Calculation"],"pdfs":[{"title":"Electrical & Substation Module Syllabus","pdf":null}]}]};
       /* __ENCRYPTED_VAULT_END__ */
       /* __FULL_BACKUP_START__ */
-      window.__PRIMETECH_FULL_BACKUP__ = "__pt_v2:d9a01825521e19c5:f1907db66d85ddc10469af047cc5b927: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";
-      window.__PT_ACTIVE_RELEASE_TS__ = 1797004944591;
+      window.__PRIMETECH_FULL_BACKUP__ = "__pt_v2:9dbf0c585a47cc5b:0b14ede69ed842eec2ec4d769c6295fd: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";
+      window.__PT_ACTIVE_RELEASE_TS__ = 1797005601173;
       /* __FULL_BACKUP_END__ */
 
       const SITE_CONTENT_KEY = 'primetech_site_content_v1';
