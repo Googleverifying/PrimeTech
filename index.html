@@ -430,64 +430,71 @@
       -webkit-appearance: none !important;
       appearance: none !important;
       position: relative !important;
-      width: 18px !important;
-      height: 18px !important;
-      min-width: 18px !important;
-      min-height: 18px !important;
+      width: 20px !important;
+      height: 20px !important;
+      min-width: 20px !important;
+      min-height: 20px !important;
       border-radius: 9999px !important;
-      border: 2px solid #64748b !important;
+      border: 2.5px solid #475569 !important;
       background: #ffffff !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
       flex-shrink: 0 !important;
       cursor: pointer !important;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14) !important;
-      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease !important;
+      box-shadow: none !important;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
     }
     #settings-modal input[type="checkbox"] {
-      background: #081226 !important;
-      border: 2px solid rgba(251, 191, 36, 0.85) !important;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(251, 191, 36, 0.18) !important;
+      background: linear-gradient(145deg, #0D1E3D 0%, #061024 100%) !important;
+      border: 2.5px solid #FACC15 !important;
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.35) !important;
     }
     input[type="checkbox"]:hover {
-      border-color: #1d4ed8 !important;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.24) !important;
-      transform: scale(1.05);
+      border-color: #FEF08A !important;
+      transform: scale(1.07);
     }
     input[type="checkbox"]::after {
       content: "";
       display: none;
-      width: 5px;
-      height: 9px;
-      border-right: 2.5px solid #ffffff;
-      border-bottom: 2.5px solid #ffffff;
+      width: 5.5px;
+      height: 10px;
+      border-right: 2.8px solid #ffffff;
+      border-bottom: 2.8px solid #ffffff;
       transform: rotate(42deg) translate(-0.5px, -1px);
-      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+    }
+    #settings-modal input[type="checkbox"]:not(.accent-red-600):not(.accent-emerald-700):not(.accent-emerald-600):checked::after {
+      border-right-color: #09142B;
+      border-bottom-color: #09142B;
     }
     input[type="checkbox"]:checked::after {
       display: block;
     }
     input[type="checkbox"]:checked {
-      background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%) !important;
-      border-color: #60a5fa !important;
-      box-shadow: 0 3px 10px -2px rgba(30, 64, 175, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 55%, #1e3a8a 100%) !important;
+      border: 2px solid #93c5fd !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    #settings-modal input[type="checkbox"]:not(.accent-red-600):not(.accent-emerald-700):not(.accent-emerald-600):checked {
+      background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 32%, #F59E0B 72%, #D97706 100%) !important;
+      border: 2px solid #FEF08A !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
     }
     input[type="checkbox"].accent-emerald-700:checked,
     input[type="checkbox"].accent-emerald-600:checked {
-      background: linear-gradient(135deg, #10b981 0%, #065f46 100%) !important;
-      border-color: #34d399 !important;
-      box-shadow: 0 3px 10px -2px rgba(5, 150, 105, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+      background: linear-gradient(135deg, #6ee7b7 0%, #10b981 45%, #047857 100%) !important;
+      border: 2px solid #a7f3d0 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
     }
     input[type="checkbox"].accent-red-600:checked {
-      background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%) !important;
-      border-color: #f87171 !important;
-      box-shadow: 0 3px 10px -2px rgba(220, 38, 38, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+      background: linear-gradient(135deg, #fca5a5 0%, #ef4444 45%, #b91c1c 100%) !important;
+      border: 2px solid #fecaca !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
     }
     input[type="checkbox"].accent-blue-700:checked {
-      background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%) !important;
-      border-color: #60a5fa !important;
-      box-shadow: 0 3px 10px -2px rgba(29, 78, 216, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+      background: linear-gradient(135deg, #60a5fa 0%, #2563eb 45%, #1e3a8a 100%) !important;
+      border: 2px solid #bfdbfe !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
     }
 
     .glass-header {
@@ -1060,6 +1067,7 @@
         <button id="btn-admin-back" type="button" title="Back" class="hidden w-9 h-9 rounded-full bg-white/15 hover:bg-gold-500 hover:text-navy-950 border border-white/25 text-white flex items-center justify-center shrink-0 shadow-sm transition cursor-pointer">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
         </button>
+        <button id="btn-header-home-refresh" type="button" title="Refresh Server &amp; Go Home" class="flex items-center gap-3 text-left bg-transparent border-0 p-0 m-0 cursor-pointer focus:outline-none">
         <div id="header-brand-logo-wrap" class="w-11 h-11 rounded-xl bg-[#FCF9EC] border border-gold-500/70 flex items-center justify-center shrink-0 shadow-md p-1 overflow-hidden">
           <img id="header-brand-logo-img" src="" alt="Brand Logo" class="hidden w-full h-full object-contain rounded-lg" />
           <svg id="header-brand-logo-svg" viewBox="21 21 800 800" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
@@ -1068,11 +1076,12 @@
           </svg>
         </div>
         <div>
-          <h1 id="header-brand-title" class="text-base sm:text-xl font-extrabold tracking-tight flex items-center gap-2">
-            Prime Tech
+          <h1 id="header-brand-title" class="text-base sm:text-xl font-extrabold tracking-tight flex items-center gap-0">
+            PrimeTech
           </h1>
           <p id="header-brand-subtitle" class="text-xs text-slate-300 hidden sm:block">Student Profiles, Course Fees, Auto QR &amp; PDF Certificate Portal</p>
         </div>
+        </button>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
@@ -3476,9 +3485,11 @@
                     <span>Upload Owner Signature</span>
                     <input id="input-owner-sig" type="file" accept="image/*" class="hidden" />
                   </label>
+                  <button id="btn-save-owner-profile" type="button" style="background:linear-gradient(135deg,#132A54 0%,#09142B 100%);color:#FDE68A;border:1.25px solid rgba(251,191,36,0.72);" class="h-8 px-3.5 rounded-xl text-[11px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm hover:brightness-110 transition cursor-pointer">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Save Owner Profile</span>
+                  </button>
                   <img id="owner-sig-preview" src="" alt="Owner Sig" class="hidden h-8 max-w-[90px] object-contain rounded-lg border border-amber-200 bg-white px-1.5" />
-                  <button id="btn-save-owner-profile" type="button" class="h-8 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-[11px] font-bold whitespace-nowrap cursor-pointer">Save Owner Profile</button>
-                  <button id="btn-jump-owner-pass" type="button" onclick="const c=document.getElementById('owner-password-change-card');if(c){c.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>document.getElementById('input-old-admin-pass')?.focus(),300);}" class="h-8 px-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/50 text-amber-200 text-[11px] font-bold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"><i data-lucide="key-round" class="w-3.5 h-3.5"></i><span>Change Password</span></button>
                 </div>
               </div>
             </div>
@@ -3772,7 +3783,7 @@
               <input id="input-confirm-admin-pass" type="password" placeholder="Confirm New Password" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white" />
             </div>
           </div>
-          <button id="btn-change-admin-pass" type="button" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">Verify Previous &amp; Update Password</button>
+          <button id="btn-change-admin-pass" type="button" style="background:linear-gradient(135deg,#FEF08A 0%,#F59E0B 52%,#D97706 100%);color:#09142B;border:1.5px solid rgba(253,230,138,0.85);" class="w-full py-2.5 rounded-xl text-xs font-extrabold tracking-wide inline-flex items-center justify-center gap-2 shadow-md hover:brightness-105 transition cursor-pointer"><i data-lucide="shield-check" class="w-4 h-4"></i><span>Verify Previous &amp; Update Password</span></button>
           <div class="pt-2 border-t border-slate-200/70">
             <label class="block text-xs font-bold text-slate-700 mb-1">Admin Recovery Email <span class="text-slate-400 font-semibold">(Optional)</span></label>
             <input id="setting-admin-gmail" type="email" placeholder="Optional — e.g. yourname@gmail.com" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white" />
@@ -5457,7 +5468,35 @@
       }
 
       /* __HOSTED_CONFIG_START__ */
-      const DEFAULT_CLOUD_CONFIG = {"baseUrl":"https://primetech-institute.github.io/","sbUrl":"https://kqptlnmpntzuiwrbtmhj.supabase.co","sbKey":"sb_publishable_HKYK8Oh2ZeFc2FJLxPUCMA_cJZcTM3P","showFeePublic":false,"requireLock":true,"adminTriggerCode":"verify.admin.com","adminPassHash":"ptkdf2$12000$579eb5eb9b65a2c0b747778cd9b80ae2$e75468132bf536d47320d657f0139613f8b5732c9d05a39be39fc15a7ec08178","adminGmail":"","ownerId":"PT-OWNER-01","ownerName":"Director","ownerDesignation":"Founder & Managing Director","ownerAddress":"Gazipur, Dhaka","ownerPhoto":"","ownerSignature":"","ownerIdCardImg":"","ownerIdCardPdf":"","ownerCardNonce":"OWNER-SEAL","ownerRemoved":false,"allowAdminsRemoveOwner":false,"subAdmins":[],"formerAdmins":[],"lastAdminSeq":0,"usedAdminIds":[],"usedAdminSerials":[],"welcomeDismissedMap":{},"correctionFee":500,"bkashNumber":"01700-000000","nagadNumber":"01800-000000","rocketNumber":"01900-000000","customAccounts":[],"recordedClasses":[],"driveSlots":[],"promoAds":[{"id":"PROMO-DEFAULT-1","title":"Prime Tech Technical Institute — Industrial Automation & Technical Training","badge":"Prime Tech Showcase","youtubeUrl":"https://www.youtube.com/watch?v=M7lc1UVf-VE","youtubeId":"M7lc1UVf-VE","active":true,"createdAt":1796997085589}],"ghRepo":"primetech-institute/primetech-institute.github.io","ghBranch":"main","ghPath":"index.html"};
+      const DEFAULT_CLOUD_CONFIG = Object.freeze({ baseUrl: '', sbUrl: '', sbKey: '', showFeePublic: false, requireLock: true, adminTriggerCode: 'verify.admin.com', adminPassHash: '7cb9a69ef3f5a8f11868be8666b49dd42f08b48cde5f6fa5500c9b2c0deb662a', adminGmail: '', ownerId: 'PT-OWNER-01', ownerName: 'Director', ownerDesignation: 'Founder & Managing Director', ownerAddress: 'Gazipur, Dhaka', ownerPhoto: '', ownerSignature: '', ownerIdCardImg: '', ownerIdCardPdf: '', ownerCardNonce: 'OWNER-SEAL', ownerRemoved: false, allowAdminsRemoveOwner: false, subAdmins: [], formerAdmins: [], lastAdminSeq: 0, usedAdminIds: [], usedAdminSerials: [], welcomeDismissedMap: {}, correctionFee: 500, bkashNumber: '01700-000000', nagadNumber: '01800-000000', rocketNumber: '01900-000000', customAccounts: [], recordedClasses: [] });
+      function sha256HexStr(str) {
+        return sha256Bytes(String(str || '')).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      function isStaffRevoked(staffId) {
+        const list = Array.isArray(settings.revokedStaffIds) ? settings.revokedStaffIds : [];
+        return list.includes(String(staffId || '').trim().toLowerCase());
+      }
+      function revokeStaffIdPermanently(staffId) {
+        const clean = String(staffId || '').trim().toLowerCase();
+        if (!clean) return;
+        if (!Array.isArray(settings.revokedStaffIds)) settings.revokedStaffIds = [];
+        if (!settings.revokedStaffIds.includes(clean)) settings.revokedStaffIds.push(clean);
+      }
+      function buildStaffCardToken(adm) {
+        if (!adm) return '';
+        const payload = {
+          v: 1,
+          id: String(adm.id || '').trim(),
+          role: adm.role || 'admin',
+          name: String(adm.name || '').trim(),
+          nid: String(adm.nid || '').trim(),
+          address: String(adm.address || '').trim(),
+          photoHash: sha256HexStr(adm.photo || ''),
+          nonce: String(adm.cardNonce || '')
+        };
+        return ptSealData(payload);
+      }
+      function getAdminTriggerCode() { return ((settings && settings.adminTriggerCode) ? String(settings.adminTriggerCode) : 'verify.admin.com').trim() || 'verify.admin.com'; }
       /* __HOSTED_CONFIG_END__ */
       let settings = Object.assign({}, DEFAULT_CLOUD_CONFIG);
 
@@ -5500,10 +5539,17 @@
           changed = true;
         }
         const curRepo = String(targetSettings.ghRepo || '').trim();
-        if (curRepo && curRepo.toLowerCase() !== ctx.repo.toLowerCase()) {
+        if (!curRepo || curRepo.toLowerCase() !== ctx.repo.toLowerCase()) {
           targetSettings.ghRepo = ctx.repo;
           changed = true;
         }
+        try {
+          const savedGhTok = (localStorage.getItem('pt_owner_gh_deploy_token') || '').trim();
+          if (savedGhTok && !targetSettings.ghToken) {
+            targetSettings.ghToken = savedGhTok;
+            changed = true;
+          }
+        } catch (e) {}
         return changed;
       }
       ptSyncLiveGitHubSettings(settings);
@@ -5803,10 +5849,24 @@
         } catch (e) { return null; }
       }
 
+      async function ptFetchWithTimeout(url, opts, ms) {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), ms || 12000);
+        try {
+          return await fetch(url, Object.assign({}, opts || {}, { signal: ctrl.signal }));
+        } finally {
+          clearTimeout(tid);
+        }
+      }
+
       async function cloudGetAll() {
         if (!hasCloud()) return null;
         try {
-          const res = await fetch(ptCleanSbUrl(settings.sbUrl) + '/rest/v1/students?select=*&order=created_at.desc', { headers: sbHeaders() });
+          const res = await ptFetchWithTimeout(
+            ptCleanSbUrl(settings.sbUrl) + '/rest/v1/students?select=*&id=not.in.(__PT_SERVER_HTML_RELEASE__,__PT_SERVER_HTML_PREVIOUS__,__PT_TRUSTED_DEVICES__)&order=created_at.desc',
+            { headers: sbHeaders(), cache: 'no-store' },
+            12000
+          );
           if (!res.ok) return null;
           const rows = await res.json();
           return rows.filter(r => r.id !== '__PT_TRUSTED_DEVICES__' && r.id !== '__PT_SERVER_HTML_RELEASE__' && r.id !== '__PT_SERVER_HTML_PREVIOUS__').map(r => Object.assign({}, r.extra || {}, {
@@ -6103,12 +6163,32 @@
       /* __ENCRYPTED_VAULT_START__ */
       const ENCRYPTED_SEED_VAULT = "";
       const PUBLIC_VERIFIED_SEED = [];
-      const PUBLIC_STATS_SEED = {"total":0,"verified":0,"pending":0,"certs":0};
-      const DEFAULT_SITE_CONTENT = {"about":{"who":"Prime Tech is a specialized technical training institute dedicated to practical electrical engineering, industrial automation, and modern engineering software skills.","work":"We deliver hands-on training in PLC programming, VFD & motor control, AutoCAD electrical design, substation engineering, and real-world project assessments with QR-verified certification.","goal":"Our mission is to bridge the gap between academic theory and industrial practice, empowering students to build job-ready technical careers."},"courses":[{"id":"crs_1","title":"Industrial Automation & PLC Programming","topics":["PLC Ladder Logic & Wiring","VFD (Variable Frequency Drive) Control","HMI & SCADA Interfacing","Motor Control & Relay Logic","Industrial Sensor Integration"],"pdfs":[{"title":"Automation & PLC Module Syllabus","pdf":null}]},{"id":"crs_2","title":"Electrical Installation & Substation Design","topics":["Single & Three-Phase Wiring","Substation Layout & Switchgear","Transformer & Busbar Protection","AutoCAD Electrical Drawing","Power Factor & Load Calculation"],"pdfs":[{"title":"Electrical & Substation Module Syllabus","pdf":null}]}]};
+      const PUBLIC_STATS_SEED = { total: 0, verified: 0, pending: 0, certs: 0 };
+      const DEFAULT_SITE_CONTENT = {
+        about: {
+          who: 'Prime Tech is a specialized technical training institute dedicated to practical electrical engineering, industrial automation, and modern engineering software skills.',
+          work: 'We deliver hands-on training in PLC programming, VFD & motor control, AutoCAD electrical design, substation engineering, and real-world project assessments with QR-verified certification.',
+          goal: 'Our mission is to bridge the gap between academic theory and industrial practice, empowering students to build job-ready technical careers.'
+        },
+        courses: [
+          {
+            id: 'crs_1',
+            title: 'Industrial Automation & PLC Programming',
+            topics: ['PLC Ladder Logic & Wiring', 'VFD (Variable Frequency Drive) Control', 'HMI & SCADA Interfacing', 'Motor Control & Relay Logic', 'Industrial Sensor Integration'],
+            pdfs: [{ title: 'Automation & PLC Module Syllabus', pdf: null }]
+          },
+          {
+            id: 'crs_2',
+            title: 'Electrical Installation & Substation Design',
+            topics: ['Single & Three-Phase Wiring', 'Substation Layout & Switchgear', 'Transformer & Busbar Protection', 'AutoCAD Electrical Drawing', 'Power Factor & Load Calculation'],
+            pdfs: [{ title: 'Electrical & Substation Module Syllabus', pdf: null }]
+          }
+        ]
+      };
       /* __ENCRYPTED_VAULT_END__ */
       /* __FULL_BACKUP_START__ */
-      window.__PRIMETECH_FULL_BACKUP__ = "__pt_v2:9dbf0c585a47cc5b:0b14ede69ed842eec2ec4d769c6295fd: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";
-      window.__PT_ACTIVE_RELEASE_TS__ = 1797005601173;
+      window.__PRIMETECH_FULL_BACKUP__ = null;
+      window.__PT_ACTIVE_RELEASE_TS__ = 1797008200000;
       /* __FULL_BACKUP_END__ */
 
       const SITE_CONTENT_KEY = 'primetech_site_content_v1';
@@ -6382,7 +6462,7 @@
         const hTitle = document.getElementById('header-brand-title');
         const hSub = document.getElementById('header-brand-subtitle');
         const vTitle = document.getElementById('verify-brand-title');
-        if (hTitle) hTitle.textContent = bName;
+        if (hTitle) hTitle.textContent = /^prime\s*tech$/i.test(bName) ? 'PrimeTech' : bName;
         if (hSub) hSub.textContent = bSub;
         if (vTitle) vTitle.textContent = bName + ' Technical Institute';
         const hImg = document.getElementById('header-brand-logo-img');
@@ -10852,6 +10932,7 @@
       });
 
       document.getElementById('btn-settings').addEventListener('click', () => {
+        if (typeof ptSyncLiveGitHubSettings === 'function') ptSyncLiveGitHubSettings(settings);
         if (typeof refreshOwnerRollbackUi === 'function') refreshOwnerRollbackUi();
         if (typeof ptRefreshKeepAliveMonitor === 'function' && isOwnerAuthenticated()) ptRefreshKeepAliveMonitor(true);
         const ghRepoEl = document.getElementById('setting-gh-repo');
@@ -11328,15 +11409,12 @@
             certs: students.filter(s => s.certPdf && s.certPdf.dataUrl).length
           };
 
-          // Save current server HTML as previous_release snapshot BEFORE transforming
+          // Save current server HTML as local previous_release snapshot (instant IndexedDB, no slow cloud upload)
           const prevRawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
           const prevSavedTs = Number(window.__PT_ACTIVE_RELEASE_TS__ || Date.now());
           const prevLabel = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
           await openDB();
           await dbSavePreviousServerRelease(prevSavedTs, prevRawHtml, prevLabel);
-          if (hasCloud()) {
-            cloudPublishPreviousServerRelease(prevSavedTs, prevRawHtml, prevLabel).catch(() => {});
-          }
 
           let targetHtml = pendingServerUpdateText;
           const releaseTs = Date.now();
@@ -11368,13 +11446,10 @@
 
           await openDB();
           await dbSaveServerRelease(releaseTs, targetHtml);
-          let cloudSyncedRelease = false;
-          if (hasCloud()) {
-            cloudSyncedRelease = await cloudPublishServerRelease(releaseTs, targetHtml);
-          }
+          if (execLbl) execLbl.textContent = 'Pushing to GitHub Live Server...';
           const ghRes = await ptPushHtmlToGitHub(targetHtml, `Server Update: ${pendingServerUpdateFile.name}`);
           const admCount = Array.isArray(settings.subAdmins) ? settings.subAdmins.length : 0;
-          const okMsg = `Server Updated! (${pendingServerUpdateFile.name} • ${students.length} students, ${pubStats.certs} certificates, ${admCount} admins${cloudSyncedRelease ? ' • Cloud Synced' : ''}${ghRes.ok ? ' • GitHub Pushed' : ''})`;
+          const okMsg = `Server Updated! (${pendingServerUpdateFile.name} • ${students.length} students, ${pubStats.certs} certificates, ${admCount} admins${ghRes.ok ? ' • GitHub Pushed ✓' : (ghRes.error ? ' • GitHub: ' + ghRes.error : '')})`;
           logPortalActivity('SERVER_HTML_UPDATED', okMsg);
 
           try {
@@ -11382,17 +11457,49 @@
             sessionStorage.setItem('pt_just_updated_server', okMsg);
           } catch (e) {}
 
-          if (statusEl) {
-            statusEl.className = 'p-2.5 rounded-xl text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200';
-            statusEl.textContent = okMsg + ' — Switching live server now...';
-            statusEl.classList.remove('hidden');
+          if (ghRes.ok && window.location.protocol !== 'file:') {
+            if (statusEl) {
+              statusEl.className = 'p-2.5 rounded-xl text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200';
+              statusEl.textContent = okMsg + ' — Waiting for GitHub CDN (15-35s) to auto-reload...';
+              statusEl.classList.remove('hidden');
+            }
+            if (execLbl) execLbl.textContent = 'GitHub Pushed ✓ Waiting for Live CDN...';
+            showToast('GitHub Pushed! Auto-reloading once live...');
+            const baseUrl = window.location.pathname || '/';
+            let checks = 0;
+            const pollLive = async () => {
+              checks++;
+              try {
+                const probe = await ptFetchWithTimeout(baseUrl + '?_v=' + Date.now(), { cache: 'no-store' }, 6000);
+                if (probe.ok) {
+                  const txt = await probe.text();
+                  if (txt.includes(String(releaseTs))) {
+                    window.location.replace(baseUrl + '?_v=' + releaseTs);
+                    return;
+                  }
+                }
+              } catch (e) {}
+              if (checks < 16) {
+                setTimeout(pollLive, 3000);
+              } else {
+                if (execBtn) execBtn.disabled = false;
+                if (execLbl) execLbl.textContent = 'Update & Launch New Server Now';
+                window.location.replace(baseUrl + '?_v=' + releaseTs);
+              }
+            };
+            setTimeout(pollLive, 5000);
+          } else {
+            if (execBtn) execBtn.disabled = false;
+            if (execLbl) execLbl.textContent = 'Update & Launch New Server Now';
+            if (statusEl) {
+              statusEl.className = ghRes.error
+                ? 'p-2.5 rounded-xl text-[11px] font-bold bg-amber-500/20 border border-amber-400/40 text-amber-200'
+                : 'p-2.5 rounded-xl text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200';
+              statusEl.textContent = okMsg;
+              statusEl.classList.remove('hidden');
+            }
+            showToast(ghRes.error ? ('GitHub push issue: ' + ghRes.error) : 'Local Server Updated!');
           }
-          showToast(cloudSyncedRelease ? 'Cloud & Local Updated! Launching new server...' : 'Server Updated! Launching new server...');
-          setTimeout(() => {
-            document.open();
-            document.write(targetHtml);
-            document.close();
-          }, 350);
         } catch (err) {
           if (execBtn) execBtn.disabled = false;
           if (execLbl) execLbl.textContent = 'Update & Launch New Server Now';
@@ -11411,6 +11518,10 @@
         settings.ghBranch = (document.getElementById('setting-gh-branch')?.value || '').trim() || 'main';
         settings.ghPath = (document.getElementById('setting-gh-path')?.value || '').trim().replace(/^\/+/, '') || 'index.html';
         settings.ghToken = (document.getElementById('setting-gh-token')?.value || '').trim();
+        try {
+          if (settings.ghToken) localStorage.setItem('pt_owner_gh_deploy_token', settings.ghToken);
+          else localStorage.removeItem('pt_owner_gh_deploy_token');
+        } catch (e) {}
         if (typeof ptSyncOwnerTokenVault === 'function') ptSyncOwnerTokenVault();
         if (document.getElementById('setting-gh-repo')) document.getElementById('setting-gh-repo').value = settings.ghRepo;
         saveSettingsToStorage();
@@ -11669,23 +11780,28 @@
       })();
 
       async function ptPushHtmlToGitHub(htmlStr, commitMsg) {
-        if (!settings.ghRepo || !settings.ghToken) return { ok: false, skipped: true };
-        const repo = settings.ghRepo.trim();
+        const ctx = (typeof ptDetectLiveGitHubContext === 'function') ? ptDetectLiveGitHubContext() : { isGitHubPages: false, repo: '' };
+        const repo = ((settings.ghRepo || '').trim() || (ctx.isGitHubPages ? ctx.repo : '')).trim();
+        const tok = ((settings.ghToken || '').trim() || (localStorage.getItem('pt_owner_gh_deploy_token') || '').trim());
+        if (!repo || !tok) return { ok: false, skipped: true };
         const branch = (settings.ghBranch || 'main').trim();
         const filePath = (settings.ghPath || 'index.html').trim().replace(/^\/+/, '');
         const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
         const headers = {
-          'Authorization': `Bearer ${settings.ghToken.trim()}`,
+          'Authorization': `Bearer ${tok}`,
           'Accept': 'application/vnd.github+json',
           'Content-Type': 'application/json'
         };
-        try {
-          let sha = '';
-          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        const fetchLatestSha = async () => {
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`, { headers, cache: 'no-store' });
           if (getRes.ok) {
             const meta = await getRes.json();
-            sha = meta.sha || '';
+            return meta.sha || '';
           }
+          return '';
+        };
+        try {
+          let sha = await fetchLatestSha();
           const bytes = new TextEncoder().encode(htmlStr);
           let bin = '';
           const chunk = 0x8000;
@@ -11693,9 +11809,16 @@
             bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
           }
           const contentB64 = btoa(bin);
-          const body = { message: commitMsg || 'Auto-update Prime Tech Portal from Owner Panel', content: contentB64, branch };
-          if (sha) body.sha = sha;
-          const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+          const doPut = async (useSha) => {
+            const body = { message: commitMsg || 'Auto-update Prime Tech Portal from Owner Panel', content: contentB64, branch };
+            if (useSha) body.sha = useSha;
+            return await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+          };
+          let putRes = await doPut(sha);
+          if (putRes.status === 409) {
+            sha = await fetchLatestSha();
+            putRes = await doPut(sha);
+          }
           if (!putRes.ok) {
             const errTxt = await putRes.text().catch(() => '');
             return { ok: false, error: `GitHub ${putRes.status}: ${errTxt.slice(0, 80)}` };
@@ -11931,26 +12054,6 @@
         // Hydrate IndexedDB & Cloud in background without blocking UI
         try {
           await openDB();
-          const curRelTs = Number(window.__PT_ACTIVE_RELEASE_TS__ || 0);
-          const localRel = await dbGetServerRelease();
-          if (localRel && localRel.html && Number(localRel.versionTs || 0) > curRelTs && sessionStorage.getItem('pt_booted_ts') !== String(localRel.versionTs)) {
-            sessionStorage.setItem('pt_booted_ts', String(localRel.versionTs));
-            document.open();
-            document.write(localRel.html);
-            document.close();
-            return;
-          }
-          if (hasCloud()) {
-            cloudFetchServerRelease().then(async (remoteRel) => {
-              if (remoteRel && remoteRel.html && Number(remoteRel.versionTs || 0) > curRelTs && sessionStorage.getItem('pt_booted_ts') !== String(remoteRel.versionTs)) {
-                await dbSaveServerRelease(remoteRel.versionTs, remoteRel.html);
-                sessionStorage.setItem('pt_booted_ts', String(remoteRel.versionTs));
-                document.open();
-                document.write(remoteRel.html);
-                document.close();
-              }
-            }).catch(() => {});
-          }
           const localList = await dbGetAll();
           if (localList && localList.length > 0) {
             students = localList;
@@ -11971,6 +12074,47 @@
           }
         } catch (err) {}
       }
+
+      document.getElementById('btn-header-home-refresh')?.addEventListener('click', async () => {
+        const modalIds = [
+          'settings-modal', 'student-modal', 'verify-modal', 'owner-monitor-modal',
+          'about-modal', 'backup-modal', 'admin-lock-screen', 'confirm-modal',
+          'rc-doc-viewer-modal', 'login-welcome-modal', 'remove-admin-reason-modal',
+          'id-card-modal', 'cert-modal', 'request-modal'
+        ];
+        modalIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+        if (typeof qrSessionLocked !== 'undefined' && qrSessionLocked) {
+          qrSessionLocked = false;
+        }
+        try {
+          if (window.location.search || window.location.hash) {
+            history.replaceState(null, '', window.location.pathname);
+          }
+        } catch (e) {}
+        const pubSearch = document.getElementById('public-search-input');
+        if (pubSearch && !pubSearch.value) pubSearch.value = '';
+        if (typeof switchTab === 'function') switchTab('registry', false, false, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (hasCloud()) {
+          try {
+            const remote = await cloudGetAll();
+            if (remote && remote.length > 0) {
+              students = remote;
+              renderStudents();
+              for (const s of students) { try { await dbPut(s); } catch (e) {} }
+            }
+          } catch (e) {}
+        } else if (typeof renderStudents === 'function') {
+          renderStudents();
+        }
+        if (typeof ptRefreshKeepAliveMonitor === 'function' && isOwnerAuthenticated()) {
+          ptRefreshKeepAliveMonitor(true);
+        }
+        showToast('Server Refreshed • Home');
+      });
 
       window.addEventListener('hashchange', () => {
         if (window.location.hash && window.location.hash.includes('admin_verify=')) {
