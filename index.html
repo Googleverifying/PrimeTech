@@ -241,7 +241,7 @@
     #owner-monitor-modal button.bg-white,
     #owner-monitor-modal label.bg-white,
     #owner-monitor-modal a.bg-white,
-    #owner-slot-panel-security label.cursor-pointer:not(.bg-emerald-500\/20),
+    #owner-slot-panel-security label.cursor-pointer:not(.bg-emerald-500\/20):not(.pt-plain-toggle-row),
     #owner-slot-panel-security button.bg-white,
     #settings-modal label.border-dashed {
       background: linear-gradient(135deg, #0F2042 0%, #09142B 100%) !important;
@@ -255,7 +255,7 @@
     #settings-modal a.bg-white:hover,
     #owner-monitor-modal button.bg-white:hover,
     #owner-monitor-modal label.bg-white:hover,
-    #owner-slot-panel-security label.cursor-pointer:hover,
+    #owner-slot-panel-security label.cursor-pointer:not(.pt-plain-toggle-row):hover,
     #owner-slot-panel-security button.bg-white:hover,
     #settings-modal label.border-dashed:hover {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(15, 32, 66, 0.98) 100%) !important;
@@ -425,6 +425,53 @@
       background-size: 36px 36px;
     }
     .qr-box svg { width: 100%; height: 100%; display: block; }
+    /* === CIRCULAR EXECUTIVE CHECKBOXES ACROSS ENTIRE PORTAL === */
+    input[type="checkbox"] {
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      border-radius: 9999px !important;
+      border: 1.75px solid rgba(148, 163, 184, 0.8) !important;
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      display: inline-grid !important;
+      place-content: center !important;
+      flex-shrink: 0 !important;
+      cursor: pointer !important;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease !important;
+    }
+    #settings-modal input[type="checkbox"] {
+      background-color: rgba(15, 32, 66, 0.85) !important;
+      border-color: rgba(251, 191, 36, 0.52) !important;
+    }
+    input[type="checkbox"]:hover {
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+    }
+    input[type="checkbox"]:checked {
+      background-color: #2563eb !important;
+      border-color: #2563eb !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 8.3l2.6 2.6L12.2 5.2' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+      background-size: 72% 72% !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.55) !important;
+    }
+    input[type="checkbox"].accent-emerald-700:checked,
+    input[type="checkbox"].accent-emerald-600:checked {
+      background-color: #059669 !important;
+      border-color: #059669 !important;
+      box-shadow: 0 2px 8px -2px rgba(5, 150, 105, 0.55) !important;
+    }
+    input[type="checkbox"].accent-red-600:checked {
+      background-color: #dc2626 !important;
+      border-color: #dc2626 !important;
+      box-shadow: 0 2px 8px -2px rgba(220, 38, 38, 0.55) !important;
+    }
+    input[type="checkbox"].accent-blue-700:checked {
+      background-color: #1d4ed8 !important;
+      border-color: #1d4ed8 !important;
+      box-shadow: 0 2px 8px -2px rgba(29, 78, 216, 0.55) !important;
+    }
+
     .glass-header {
       background:
         radial-gradient(circle at 14% 20%, rgba(243, 215, 120, 0.14), transparent 46%),
@@ -3509,7 +3556,7 @@
             </div>
 
             <!-- Permission: Allow Admins to Remove Owner -->
-            <label class="flex items-center justify-between gap-2 pt-2 border-t border-emerald-200/80 cursor-pointer">
+            <label class="pt-plain-toggle-row flex items-center justify-between gap-2 pt-3 mt-1 border-t border-slate-700/60 cursor-pointer">
               <span class="text-xs font-bold text-slate-700">Allow Sub-Admins to Remove Owner Account</span>
               <input id="chk-allow-admins-remove-owner" type="checkbox" class="w-4 h-4 accent-red-600 cursor-pointer" />
             </label>
@@ -3558,7 +3605,7 @@
                     <p id="owner-update-file-meta" class="text-[10px] text-slate-300 truncate">Click to select your updated server .html file</p>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold shrink-0">Browse</span>
+                <span style="color:#09142B !important;" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold shrink-0 shadow-sm">Browse</span>
                 <input id="input-owner-update-new-html" type="file" accept=".html,.htm,text/html" class="hidden" />
               </label>
 
@@ -5244,6 +5291,98 @@
           return JSON.stringify(obj);
         }
       }
+      const PT_OWNER_VAULT_SS_KEY = 'pt_owner_vault_key_ss';
+      function ptSealWithOwnerPass(obj, plainPass) {
+        try {
+          if (!plainPass) return '';
+          const json = JSON.stringify(obj);
+          const bytes = new TextEncoder().encode(json);
+          const ivHex = ptRandomHex(8);
+          const masterKey = sha256Bytes(_ptVk() + '|VAULT|' + plainPass + '|' + ivHex);
+          const out = new Uint8Array(bytes.length);
+          let counter = 0, pos = 0;
+          while (pos < bytes.length) {
+            const ks = sha256FromByteArray(masterKey.concat([(counter>>>24)&255,(counter>>>16)&255,(counter>>>8)&255,counter&255]));
+            for (let j = 0; j < 32 && pos < bytes.length; j++, pos++) out[pos] = bytes[pos] ^ ks[j];
+            counter++;
+          }
+          let bin = '';
+          for (let i = 0; i < out.length; i += 8192) bin += String.fromCharCode.apply(null, out.subarray(i, i + 8192));
+          const b64 = btoa(bin);
+          const mac = hmacSha256Hex(_ptVk() + '|VAULTMAC|' + plainPass, ivHex + ':' + b64).slice(0, 32);
+          return '__pt_ov1:' + ivHex + ':' + mac + ':' + b64;
+        } catch (e) { return ''; }
+      }
+      function ptUnsealWithOwnerPass(raw, plainPass) {
+        try {
+          if (!raw || !plainPass) return null;
+          const s = String(raw);
+          if (!s.startsWith('__pt_ov1:')) return null;
+          const parts = s.split(':');
+          if (parts.length < 4) return null;
+          const ivHex = parts[1], mac = parts[2], b64 = parts.slice(3).join(':');
+          const expectedMac = hmacSha256Hex(_ptVk() + '|VAULTMAC|' + plainPass, ivHex + ':' + b64).slice(0, 32);
+          if (!ptConstTimeEqual(expectedMac, mac)) return null;
+          const bin = atob(b64);
+          const masterKey = sha256Bytes(_ptVk() + '|VAULT|' + plainPass + '|' + ivHex);
+          const plain = new Uint8Array(bin.length);
+          let counter = 0, pos = 0;
+          while (pos < bin.length) {
+            const ks = sha256FromByteArray(masterKey.concat([(counter>>>24)&255,(counter>>>16)&255,(counter>>>8)&255,counter&255]));
+            for (let j = 0; j < 32 && pos < bin.length; j++, pos++) plain[pos] = bin.charCodeAt(pos) ^ ks[j];
+            counter++;
+          }
+          return JSON.parse(new TextDecoder().decode(plain));
+        } catch (e) { return null; }
+      }
+      function ptSyncOwnerTokenVault(plainPassOpt) {
+        try {
+          const pass = plainPassOpt || sessionStorage.getItem(PT_OWNER_VAULT_SS_KEY) || '';
+          if (!pass) return;
+          const kaTok = (localStorage.getItem('pt_owner_ka_gh_token') || '').trim();
+          const ghTok = (settings.ghToken || '').trim();
+          if (!kaTok && !ghTok) return;
+          const sealed = ptSealWithOwnerPass({
+            kaToken: kaTok,
+            ghToken: ghTok,
+            ghBranch: settings.ghBranch || 'main',
+            ghPath: settings.ghPath || 'index.html'
+          }, pass);
+          if (sealed) {
+            settings.ownerTokenVault = sealed;
+            if (typeof saveSettingsToStorage === 'function') saveSettingsToStorage();
+          }
+        } catch (e) {}
+      }
+      function ptRestoreOwnerTokenVault(plainPass) {
+        try {
+          if (!plainPass) return false;
+          sessionStorage.setItem(PT_OWNER_VAULT_SS_KEY, plainPass);
+          let changed = false;
+          if (settings.ownerTokenVault) {
+            const data = ptUnsealWithOwnerPass(settings.ownerTokenVault, plainPass);
+            if (data) {
+              if (data.kaToken && !localStorage.getItem('pt_owner_ka_gh_token')) {
+                localStorage.setItem('pt_owner_ka_gh_token', data.kaToken);
+                changed = true;
+              }
+              if (data.ghToken && !settings.ghToken) {
+                settings.ghToken = data.ghToken;
+                if (data.ghBranch && !settings.ghBranch) settings.ghBranch = data.ghBranch;
+                if (data.ghPath && !settings.ghPath) settings.ghPath = data.ghPath;
+                if (typeof ptDetectLiveGitHubContext === 'function') {
+                  const ctx = ptDetectLiveGitHubContext();
+                  if (ctx.isGitHubPages && ctx.repo) settings.ghRepo = ctx.repo;
+                }
+                changed = true;
+              }
+            }
+          }
+          if (changed && typeof saveSettingsToStorage === 'function') saveSettingsToStorage();
+          ptSyncOwnerTokenVault(plainPass);
+          return changed;
+        } catch (e) { return false; }
+      }
       function ptUnsealData(raw) {
         if (!raw) return null;
         if (typeof raw === 'object') {
@@ -5299,35 +5438,7 @@
       }
 
       /* __HOSTED_CONFIG_START__ */
-      const DEFAULT_CLOUD_CONFIG = Object.freeze({ baseUrl: '', sbUrl: '', sbKey: '', showFeePublic: false, requireLock: true, adminTriggerCode: 'verify.admin.com', adminPassHash: '7cb9a69ef3f5a8f11868be8666b49dd42f08b48cde5f6fa5500c9b2c0deb662a', adminGmail: '', ownerId: 'PT-OWNER-01', ownerName: 'Director', ownerDesignation: 'Founder & Managing Director', ownerAddress: 'Gazipur, Dhaka', ownerPhoto: '', ownerSignature: '', ownerIdCardImg: '', ownerIdCardPdf: '', ownerCardNonce: 'OWNER-SEAL', ownerRemoved: false, allowAdminsRemoveOwner: false, subAdmins: [], formerAdmins: [], lastAdminSeq: 0, usedAdminIds: [], usedAdminSerials: [], welcomeDismissedMap: {}, correctionFee: 500, bkashNumber: '01700-000000', nagadNumber: '01800-000000', rocketNumber: '01900-000000', customAccounts: [], recordedClasses: [] });
-      function sha256HexStr(str) {
-        return sha256Bytes(String(str || '')).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      function isStaffRevoked(staffId) {
-        const list = Array.isArray(settings.revokedStaffIds) ? settings.revokedStaffIds : [];
-        return list.includes(String(staffId || '').trim().toLowerCase());
-      }
-      function revokeStaffIdPermanently(staffId) {
-        const clean = String(staffId || '').trim().toLowerCase();
-        if (!clean) return;
-        if (!Array.isArray(settings.revokedStaffIds)) settings.revokedStaffIds = [];
-        if (!settings.revokedStaffIds.includes(clean)) settings.revokedStaffIds.push(clean);
-      }
-      function buildStaffCardToken(adm) {
-        if (!adm) return '';
-        const payload = {
-          v: 1,
-          id: String(adm.id || '').trim(),
-          role: adm.role || 'admin',
-          name: String(adm.name || '').trim(),
-          nid: String(adm.nid || '').trim(),
-          address: String(adm.address || '').trim(),
-          photoHash: sha256HexStr(adm.photo || ''),
-          nonce: String(adm.cardNonce || '')
-        };
-        return ptSealData(payload);
-      }
-      function getAdminTriggerCode() { return ((settings && settings.adminTriggerCode) ? String(settings.adminTriggerCode) : 'verify.admin.com').trim() || 'verify.admin.com'; }
+      const DEFAULT_CLOUD_CONFIG = {"baseUrl":"https://primetech-institute.github.io/","sbUrl":"https://kqptlnmpntzuiwrbtmhj.supabase.co","sbKey":"sb_publishable_HKYK8Oh2ZeFc2FJLxPUCMA_cJZcTM3P","showFeePublic":false,"requireLock":true,"adminTriggerCode":"verify.admin.com","adminPassHash":"ptkdf2$12000$579eb5eb9b65a2c0b747778cd9b80ae2$e75468132bf536d47320d657f0139613f8b5732c9d05a39be39fc15a7ec08178","adminGmail":"","ownerId":"PT-OWNER-01","ownerName":"Director","ownerDesignation":"Founder & Managing Director","ownerAddress":"Gazipur, Dhaka","ownerPhoto":"","ownerSignature":"","ownerIdCardImg":"","ownerIdCardPdf":"","ownerCardNonce":"OWNER-SEAL","ownerRemoved":false,"allowAdminsRemoveOwner":false,"subAdmins":[],"formerAdmins":[],"lastAdminSeq":0,"usedAdminIds":[],"usedAdminSerials":[],"welcomeDismissedMap":{},"correctionFee":500,"bkashNumber":"01700-000000","nagadNumber":"01800-000000","rocketNumber":"01900-000000","customAccounts":[],"recordedClasses":[],"driveSlots":[],"promoAds":[{"id":"PROMO-DEFAULT-1","title":"Prime Tech Technical Institute — Industrial Automation & Technical Training","badge":"Prime Tech Showcase","youtubeUrl":"https://www.youtube.com/watch?v=M7lc1UVf-VE","youtubeId":"M7lc1UVf-VE","active":true,"createdAt":1796997085589}],"ghRepo":"primetech-institute/primetech-institute.github.io","ghBranch":"main","ghPath":"index.html"};
       /* __HOSTED_CONFIG_END__ */
       let settings = Object.assign({}, DEFAULT_CLOUD_CONFIG);
 
@@ -5973,32 +6084,12 @@
       /* __ENCRYPTED_VAULT_START__ */
       const ENCRYPTED_SEED_VAULT = "";
       const PUBLIC_VERIFIED_SEED = [];
-      const PUBLIC_STATS_SEED = { total: 0, verified: 0, pending: 0, certs: 0 };
-      const DEFAULT_SITE_CONTENT = {
-        about: {
-          who: 'Prime Tech is a specialized technical training institute dedicated to practical electrical engineering, industrial automation, and modern engineering software skills.',
-          work: 'We deliver hands-on training in PLC programming, VFD & motor control, AutoCAD electrical design, substation engineering, and real-world project assessments with QR-verified certification.',
-          goal: 'Our mission is to bridge the gap between academic theory and industrial practice, empowering students to build job-ready technical careers.'
-        },
-        courses: [
-          {
-            id: 'crs_1',
-            title: 'Industrial Automation & PLC Programming',
-            topics: ['PLC Ladder Logic & Wiring', 'VFD (Variable Frequency Drive) Control', 'HMI & SCADA Interfacing', 'Motor Control & Relay Logic', 'Industrial Sensor Integration'],
-            pdfs: [{ title: 'Automation & PLC Module Syllabus', pdf: null }]
-          },
-          {
-            id: 'crs_2',
-            title: 'Electrical Installation & Substation Design',
-            topics: ['Single & Three-Phase Wiring', 'Substation Layout & Switchgear', 'Transformer & Busbar Protection', 'AutoCAD Electrical Drawing', 'Power Factor & Load Calculation'],
-            pdfs: [{ title: 'Electrical & Substation Module Syllabus', pdf: null }]
-          }
-        ]
-      };
+      const PUBLIC_STATS_SEED = {"total":0,"verified":0,"pending":0,"certs":0};
+      const DEFAULT_SITE_CONTENT = {"about":{"who":"Prime Tech is a specialized technical training institute dedicated to practical electrical engineering, industrial automation, and modern engineering software skills.","work":"We deliver hands-on training in PLC programming, VFD & motor control, AutoCAD electrical design, substation engineering, and real-world project assessments with QR-verified certification.","goal":"Our mission is to bridge the gap between academic theory and industrial practice, empowering students to build job-ready technical careers."},"courses":[{"id":"crs_1","title":"Industrial Automation & PLC Programming","topics":["PLC Ladder Logic & Wiring","VFD (Variable Frequency Drive) Control","HMI & SCADA Interfacing","Motor Control & Relay Logic","Industrial Sensor Integration"],"pdfs":[{"title":"Automation & PLC Module Syllabus","pdf":null}]},{"id":"crs_2","title":"Electrical Installation & Substation Design","topics":["Single & Three-Phase Wiring","Substation Layout & Switchgear","Transformer & Busbar Protection","AutoCAD Electrical Drawing","Power Factor & Load Calculation"],"pdfs":[{"title":"Electrical & Substation Module Syllabus","pdf":null}]}]};
       /* __ENCRYPTED_VAULT_END__ */
       /* __FULL_BACKUP_START__ */
-      window.__PRIMETECH_FULL_BACKUP__ = null;
-      window.__PT_ACTIVE_RELEASE_TS__ = 1796935555478;
+      window.__PRIMETECH_FULL_BACKUP__ = "__pt_v2:d9a01825521e19c5:f1907db66d85ddc10469af047cc5b927:HTxI90Hu/OlNs6hpIT8WXXey6yPgdnxqa1BN020Jfwk5jkPiyEmZ1ShSU+PIP38ywBxcrNmr63MbeporHzb5cgViJSf7TatirdrXVeDM/A6uEeA9Tu4S4/mK/Iq5lqT5xSUOeQbp/CyfwR90+Gu8XQpOc9bFImL6+6T4aAAsG6s4WM0SPwrBAYsnPgrQ/+tZ1JL9hprbc93C3jy3tx6WABcExIY3fSWDT8ZNiPNZ/Hs4/YACn6avCGkBNbxjUNWd+6Kdk0Bx+L9gxZIlvZ6v/bf1iKD+lRKFheUBh1gnWHmba6/FqEsPTnqL9ZIYzNHlEhE6FGDSNtCihh5jrUHKb5Cu+wzTXGXUncKDuc7lW7OatSA0l+PI8BORQH4S9mGLUe0Rsup8hYi+aFbU896b3fQBn13dqqRZriwN6Hq8lyNjwIUsCkvTRNPdUf20BOYjjtqr2H4tcojDo6pBvSNxyQyXWOIJoxfS5qf3EKpuPjG4WU6wrrV+NsDhr5I9j+EF2Y5iwD1r37wo7cSQ+ohWVYXDOstjSUvtTuvS4EaWn9QVvTsT6b/1RuDkZRCDkXmlD7rD4e3SJPKCJfOGk5mB7nCwKvjh3wU3R/BndH36K6A93NLui/AH8eLRdRZRMOiIWUbuiId8+G/ztvC2eKYObgnhegHljV6egSoYRWjOdpjOEEeurQvT4NpkillyigJ700L0D1xAOhNOceRDM8dxq9LwVdvvPZpKwgGeABoKAnWN2rf9AL5SIBJyWIq4UOurkv6g+K/d95dktF1jjiGLa4gRZOvsh95/WTBU/rSOYwuwkT7dW9kyQ7Gr3ZM9dHIuLluXq8HfGJ235WkxQbcDkZE4Kk7rc3KYnhF55VX6DF/DZ9KppHcyvcPNmnNVSwzZ4dOwq8c77jlauK+YJiQG8pnpuceOAQ1vHlIZzN0lac/ElKeiZPVG25NxmVgVaBoLJ/d0HEUe+TABjTYa7M0OgF+uGREhjAmotw7jcSHqvOCfCLBCsUwGTZHGziC8RLdp08FrEX4EnreqhB7j4EszBIGkY3N/FQ2yV88Gr4GxLetBAI5f3k4ezuymJYHt9CMQMjGdTG129jENnqF0Ga4/LgJJs1OB9lu6PWgIrNxKYhDHfsgNqoNvAu32eYryTB6pJHn8ocl/70pI7hLmrXspXxdwxRNU9xFj0o6DLenAXptXz57EkgwOap1MgX2u7PYdeSwJ+mAs/mUqMmjO1IvtiE/7vKjF1OA02fzBu7hVmTWIZ8Yqf24/csjCV0usCaY0+xPV13DyFAbezXeOXi7upHJ7UhprkzNs6dkKvC/AFq2NMkn8FzNmdZVC4z/MwVeWdVxrCN3uhJMWA9kIr7wNO3OOgHEz/BuNzA8CEbZwP9PLEv2Tw4jseQAwsqROiB8JiQmC1QUhw/NABqldbI8xs4wFyovVNz5vuIT/oLdpo7FH38YiysehY1RY3EBnyZITwNrGbKRJjVt6EJnNM5eljw/oK8U80rnvKRngFCjByJTDh0l7FLsKSeHP7i2m3Pol/txUQxjBeD54pnyqKxvX0QrAAgyA+6eHbT1Bk87ccK5JrZMyOJN+ZGqiubGFO6GVaFnOXbqMf1fn9NNYbZtszZ79OFkcLbc16GqTY0AV/odU27x/YEj8SVIe7IA3iCmmRqrNmqoOB2Ml3vGmOm7ME+EPphCSUaMtWBSZPrwLo+aouyQujA4E3+vAzMR41f310VEpK3hle2h8/Ye/7tYsyOWXIMnF6suarrLM+/vuhUByt1qVMw44H9rKGcGaGATg3GdiEwfdahyU3tQRSGOJST/02V/Ip1usdJH3rD6HpkXQVTx+0tZSWpdLde9hBb/VKAwgZpD+Ti1vcwdCmDNsK+tQ9HJ5SC5T4z3Wth5h6dlgygqomi88J4Y8fZ0uKcvcMW/RJ3XSMRnkGyBRLQ27/+0W8Ty5R4eA74+owDot8lqQ07XZF2OzFkGu5DTc6Q7qIsyb6NXLZnLC0dedbz+eRnoWwmz77pju5bGhyG2vfPwwSAKFuI5+Y/l1gP3gt36angiSQt0PlHzHCoGtBU5KYkB/D/e2mtWu3pU4jZct5kcxmXzciNLOwQ/gt8kLeNZ3p8MqjG8XdcB/fal0lvnp1Q2LYKdy93cDlGczrE12/KhtPu/feT90cArtjmXY8BFDFIxWrBxcOX8C1fj8K1TODcYeD2+2MCHm1y3JoY/hLckHvcL3Wqa54+UXMD1yITmv8Dsm0htui7jznW5ZxGRpSNWT3TLoovdX44oU18/R0tfBJYAsybjmHDN+h6RuPPWHPfcPXYPsyQe/iC8iW0HknFS1L3wZbpcD696R3PgsjWBEra86NeKNYmOo27oRjbURV82qnSC9cQRcER9eA2iiNPy99VHJgcMzbhHzsIiV3nQLg9kI5D1VqGP7DU2fYRmuMuURi0w+k4RZthuicT2OenUt6zXWDmf4F6zpxh4s+K2aO/8H7dLCmmeIiH90VEUZ6suw77sO63Hba5bQ9U4IUg5wn/5XxQOYUJTNlKu8X9tAQi8lCQfhVMjmF4+e6whBzsPjx/mgA90+i1aPrldsrE+sfzHIhyTriosj+Svi6zR44A7byUrU/5qNiqS6vkw9OCHst5F/09GsATFSCW7U3WhBRgCxH1e6+0AB3mtcr+eSUPuxhKrKEq4QlYGeo5B6xrveEWsxsBU2Pl0igdJTcIls6q9tLmNvutxMvtHxA4+W0GIaejv1abqd400To6JebEULMeciNnpjBReFWQkBabQLxnOlcX1659qa83yZoKFL5kVsD87OPPmCMh4khl6dyj/+v3pFKAW2SV6nEOSM+xX36DqmlIP+gq7QYaxZel1tYPthufzK9UI9+wa/9I2i/477QUH5c1OwFuI2UQ04m34bRxI6ebI9mNfRAN8i8Qp+r4Tbdn8WucNyRpIA+TgXmPPBVUxhTziYZjhW9H52Npe62AjvO39szx1DPG27u6fLBYcASwWIRS1maR+rFpzEbGC4l3KDdXg6CLXpuFvF7iNix2cT3tKzfo727ttk+0Zsp+xnl5y6aRmnMvN7FODl626FlDQZlfdjDN/LVM6UjRP0r1c+ujFIFFPbtpxsdKt8NXqQDiTKUxA9pevuejpu7RIRKcglUHfrdXLsr6zDDdLKdeQ1+UDaeAF5x7zKa/kkBLbIM7jmG/vGC1HRlKKmZ98t2YOSUv+xzUtVEvTh/VxR1DtoVBifMcyTG3O2A7puT52VHdOSJ+IFTja5VzOYVs8972oMWKO1sJrh2wwhZBPoJIeP38z6RaYE26fmG5saDNoeqKpdhP4oIabsEjUKfeXL2gtBfbSc9MH5E/Tom+imBVBsQcwxXlkfhFdKAIhKvmvD35Hk4j7QVa9ERrlHa64JhI4sR4LtU5zTxzgJ2CAy8AeULXk5IkMwuoQLTgHa5SCm6V34JCoFRUGW8ib29FJqz8VNYB/swfbUEFafNipUUQjxFlna36dRJJts6QMN98Wb6rNQOEDhUu6XhPgJXBhwKSznLZC6VN+YAUaxXBlf1u/d40rjgCkPvmJezszerT9fy9S1RvzlcV9Q0k+MfRdRn6ZZEkXOYYMPBoeYcHni6mhPY/j//kXJJTm6f6dm47v8txjxEvLazzhlMaW6Qwp/Ga9mY849HroJkTY1x8I9f1j1GXVZYHfwhE4EOfQYcXl16cxTUCO9AkLBB9zyWEJ1D5L83reVTgJMmcoFTq+H8eKH6aY1axSAh45KeXPe7BJausIgbxpJ2vDpF3UWuGQ3urI12dbb2Mn/jNQwpLmI2WVfhe2BQhm+LQ87VJDAxWKpvxvddqV1lCSWCT5PwbLVXnjqAkdjv+qV8KTbxQovUawv2JZXau85xNTaYXnKaFSFrDqQsVzt5PNvcs6yyfaoGj6ovuz/xh+zRt5jd40Z/Qmva7x/FWKX2/IdXghJzAaTxJSRWgrGEZkkU9h1lfr8lr8OK0T3mOV/kfEX2On2Fx8pYZ/DX3vOfpWARS1JSifFBUhjAfVPfKHQi1HgtA7rA+nSziIwLe0ACjgZdhG14yA4CI0ohgsbVenkNh6Z73OYMxSJcDuu/IcAXLxeCR1voT0PrUkyxsv+EtAFfqx+eb+pOLogM0GhVHa/mM8dSLjDZGcdrvs3ExAIIfh5K8OACqHYEbNjJjYk1dlrpLQM6eG46Pm9qRzJMUWhKNUHHwbg37GT5OWMPA4hue0RMfK57BfKwVV6vxrlMZmS3BHttTE1JFaJZgBCP6yR66sXO+Zh55mQBUCrc/wIV7u8CccemuOYQFNvUw9pBr1+AesAQQqyxtRTMspHirQl8OHuHH9YS4xIq15osAz66kLz4tQQPqPu1ghIe4h1Brz4rJjqXx40YD4hXTNvYlu0aHIX+aZdJnmNDcCNNRT7yf3/OEX/VWNEO+POOh3ObZspgT3PB6vV4ET93DDPsXivsQlyX+/qMxgDlLOiFFX/GRN4PUWLD//YCMUQYON8kWU7QXF1ABj7AVU2lr6LbLforUfy+30G5AQk+X+F62KLzNePQRBzSjUhpdp07O1ze7mJSGKmO1wjaTLvxuIBwG61T9JnyeV0SXWnKnGPrSTiuPJptZ6ErFVwJ4mFM9DQJNr73rOV353R6/22ujRlKQKD8m5SDj47uNVVooSBdN0Wktn6GBoTTUxIXehz1bu2QX8IRGGvR72rPyJc8z39Ca9JcaW0h8Lnpl+EMVRee6r1rhMGHv/h4frZ8XWl8d7JLkE7NVWF0GKMzJ5fak0hdj+VNuW37Yh0U93mrnaNQq8P4V8TDGlQHwRwzec3d6x8JlHI9QS7iuT69EuqkxwJvInzn5RI0oEG3nPNoH5tTJ8hlTq89VmZYQUGapEVRHomxbhnLB/kABjvw73j1613Y4JKHbr8//g+lNNJPfEQ1W4sC2sR9dNheQxDXf7GXQwby2JN+excF0kq6Rkfy71R4iDdyDRuK+FGGhsekfIyLDb9q+iIbooPmT7kKigxcctUqmCQylw=";
+      window.__PT_ACTIVE_RELEASE_TS__ = 1797004944591;
       /* __FULL_BACKUP_END__ */
 
       const SITE_CONTENT_KEY = 'primetech_site_content_v1';
@@ -6197,7 +6288,7 @@
         toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
       }
 
-      function compressImageFile(file, maxDim, quality) {
+      function compressImageFile(file, maxDim, quality, opts) {
         return new Promise((resolve) => {
           const reader = new FileReader();
           reader.onload = (e) => {
@@ -6210,7 +6301,23 @@
               }
               const canvas = document.createElement('canvas');
               canvas.width = w; canvas.height = h;
-              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              const ctx = canvas.getContext('2d');
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, w, h);
+              if (opts && opts.webpTargetKb) {
+                const maxBytes = opts.webpTargetKb * 1024;
+                let q = typeof quality === 'number' ? quality : 0.84;
+                let out = canvas.toDataURL('image/webp', q);
+                if (out.startsWith('data:image/webp')) {
+                  while (out.length * 0.75 > maxBytes && q > 0.72) {
+                    q = Math.round((q - 0.04) * 100) / 100;
+                    out = canvas.toDataURL('image/webp', q);
+                  }
+                  resolve(out);
+                  return;
+                }
+              }
               resolve(canvas.toDataURL('image/jpeg', quality));
             };
             img.src = e.target.result;
@@ -8799,7 +8906,7 @@
 
       document.getElementById('field-photo').addEventListener('change', async (e) => {
         if (!e.target.files[0]) return;
-        tempPhotoData = await compressImageFile(e.target.files[0], 420, 0.85);
+        tempPhotoData = await compressImageFile(e.target.files[0], 420, 0.84, { webpTargetKb: 14 });
         document.getElementById('form-photo-preview').src = tempPhotoData;
       });
 
@@ -9854,6 +9961,7 @@
               settings.adminPassHash = hashAdminPassV2(entered);
               saveSettingsToStorage();
             }
+            if (typeof ptRestoreOwnerTokenVault === 'function') ptRestoreOwnerTokenVault(entered);
           }
         } else {
           const list = Array.isArray(settings.subAdmins) ? settings.subAdmins : [];
@@ -9923,6 +10031,8 @@
           return;
         }
         settings.adminPassHash = hashAdminPassV2(newPass);
+        if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(PT_OWNER_VAULT_SS_KEY, newPass);
+        if (typeof ptSyncOwnerTokenVault === 'function') ptSyncOwnerTokenVault(newPass);
         delete settings.adminPass;
         const optEmail = document.getElementById('setting-admin-gmail').value.trim(); if (optEmail) settings.adminGmail = optEmail;
         saveSettingsToStorage();
@@ -10295,7 +10405,7 @@
       document.getElementById('input-owner-photo')?.addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const dataUrl = await compressImageFile(file, 360, 0.86);
+        const dataUrl = await compressImageFile(file, 360, 0.84, { webpTargetKb: 14 });
         settings.ownerPhoto = dataUrl;
         saveSettingsToStorage();
         const pv = document.getElementById('owner-photo-preview');
@@ -10339,7 +10449,7 @@
       document.getElementById('gen-admin-photo')?.addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        tempGenAdminPhoto = await compressImageFile(file, 360, 0.86);
+        tempGenAdminPhoto = await compressImageFile(file, 360, 0.84, { webpTargetKb: 14 });
         const st = document.getElementById('gen-admin-photo-status');
         const pv = document.getElementById('gen-admin-photo-preview');
         if (st) st.textContent = file.name;
@@ -10724,6 +10834,7 @@
 
       document.getElementById('btn-settings').addEventListener('click', () => {
         if (typeof refreshOwnerRollbackUi === 'function') refreshOwnerRollbackUi();
+        if (typeof ptRefreshKeepAliveMonitor === 'function' && isOwnerAuthenticated()) ptRefreshKeepAliveMonitor(true);
         const ghRepoEl = document.getElementById('setting-gh-repo');
         const ghBranchEl = document.getElementById('setting-gh-branch');
         const ghPathEl = document.getElementById('setting-gh-path');
@@ -10905,9 +11016,9 @@
           if (savedPat) headers.Authorization = 'Bearer ' + savedPat;
 
           const [wfRes, runsRes, commitRes] = await Promise.all([
-            fetch(`https://api.github.com/repos/${ptGetKeepAliveRepo()}/actions/workflows/${PT_KA_WORKFLOW}`, { headers }),
-            fetch(`https://api.github.com/repos/${ptGetKeepAliveRepo()}/actions/workflows/${PT_KA_WORKFLOW}/runs?per_page=1`, { headers }),
-            fetch(`https://api.github.com/repos/${ptGetKeepAliveRepo()}/commits?per_page=1`, { headers })
+            fetch(`https://api.github.com/repos/${ptGetKeepAliveRepo()}/actions/workflows/${PT_KA_WORKFLOW}`, { headers, cache: 'no-store' }),
+            fetch(`https://api.github.com/repos/${ptGetKeepAliveRepo()}/actions/workflows/${PT_KA_WORKFLOW}/runs?per_page=1`, { headers, cache: 'no-store' }),
+            fetch(`https://api.github.com/repos/${ptGetKeepAliveRepo()}/commits?per_page=1`, { headers, cache: 'no-store' })
           ]);
 
           if (wfRes.ok) {
@@ -10993,6 +11104,7 @@
           return;
         }
         localStorage.setItem(PT_KA_GH_TOKEN_KEY, pat);
+        if (typeof ptSyncOwnerTokenVault === 'function') ptSyncOwnerTokenVault();
         showToast('Background Control Key saved securely in this browser!');
       });
 
@@ -11280,6 +11392,7 @@
         settings.ghBranch = (document.getElementById('setting-gh-branch')?.value || '').trim() || 'main';
         settings.ghPath = (document.getElementById('setting-gh-path')?.value || '').trim().replace(/^\/+/, '') || 'index.html';
         settings.ghToken = (document.getElementById('setting-gh-token')?.value || '').trim();
+        if (typeof ptSyncOwnerTokenVault === 'function') ptSyncOwnerTokenVault();
         if (document.getElementById('setting-gh-repo')) document.getElementById('setting-gh-repo').value = settings.ghRepo;
         saveSettingsToStorage();
         const ghPillEl = document.getElementById('owner-gh-status-pill');
