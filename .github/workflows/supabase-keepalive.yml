@@ -1,17 +1,41 @@
-name: Supabase Keep-Alive
+name: PrimeTech Supabase Keep-Alive
 
 on:
   schedule:
-    - cron: '0 6 */3 * *'
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  ping:
+  keepalive:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase Database
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ping Supabase database
         run: |
-          curl -fsS -o /dev/null \
+          curl -sS -f "${{ secrets.SUPABASE_URL }}/rest/v1/" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
-            "${{ secrets.SUPABASE_URL }}/rest/v1/students?select=id&limit=1"
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" > /dev/null
+
+      - name: Auto-renew 60-day GitHub activity timer on exact Day 55
+        run: |
+          NOW_TS=$(date -u +%s)
+          LAST_TS=0
+          if [ -f .keepalive ]; then
+            LAST_TS=$(cat .keepalive | tr -dc '0-9')
+          fi
+          DIFF_DAYS=$(( (NOW_TS - ${LAST_TS:-0}) / 86400 ))
+          if [ "$DIFF_DAYS" -ge 55 ]; then
+            echo "$NOW_TS" > .keepalive
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .keepalive
+            git diff --cached --quiet || git commit -m "chore: auto-renew 60-day timer on day 55"
+            git push
+          else
+            echo "Day $DIFF_DAYS of 55; waiting until exact Day 55."
+          fi
