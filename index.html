@@ -5468,35 +5468,7 @@
       }
 
       /* __HOSTED_CONFIG_START__ */
-      const DEFAULT_CLOUD_CONFIG = Object.freeze({ baseUrl: '', sbUrl: '', sbKey: '', showFeePublic: false, requireLock: true, adminTriggerCode: 'verify.admin.com', adminPassHash: '7cb9a69ef3f5a8f11868be8666b49dd42f08b48cde5f6fa5500c9b2c0deb662a', adminGmail: '', ownerId: 'PT-OWNER-01', ownerName: 'Director', ownerDesignation: 'Founder & Managing Director', ownerAddress: 'Gazipur, Dhaka', ownerPhoto: '', ownerSignature: '', ownerIdCardImg: '', ownerIdCardPdf: '', ownerCardNonce: 'OWNER-SEAL', ownerRemoved: false, allowAdminsRemoveOwner: false, subAdmins: [], formerAdmins: [], lastAdminSeq: 0, usedAdminIds: [], usedAdminSerials: [], welcomeDismissedMap: {}, correctionFee: 500, bkashNumber: '01700-000000', nagadNumber: '01800-000000', rocketNumber: '01900-000000', customAccounts: [], recordedClasses: [] });
-      function sha256HexStr(str) {
-        return sha256Bytes(String(str || '')).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      function isStaffRevoked(staffId) {
-        const list = Array.isArray(settings.revokedStaffIds) ? settings.revokedStaffIds : [];
-        return list.includes(String(staffId || '').trim().toLowerCase());
-      }
-      function revokeStaffIdPermanently(staffId) {
-        const clean = String(staffId || '').trim().toLowerCase();
-        if (!clean) return;
-        if (!Array.isArray(settings.revokedStaffIds)) settings.revokedStaffIds = [];
-        if (!settings.revokedStaffIds.includes(clean)) settings.revokedStaffIds.push(clean);
-      }
-      function buildStaffCardToken(adm) {
-        if (!adm) return '';
-        const payload = {
-          v: 1,
-          id: String(adm.id || '').trim(),
-          role: adm.role || 'admin',
-          name: String(adm.name || '').trim(),
-          nid: String(adm.nid || '').trim(),
-          address: String(adm.address || '').trim(),
-          photoHash: sha256HexStr(adm.photo || ''),
-          nonce: String(adm.cardNonce || '')
-        };
-        return ptSealData(payload);
-      }
-      function getAdminTriggerCode() { return ((settings && settings.adminTriggerCode) ? String(settings.adminTriggerCode) : 'verify.admin.com').trim() || 'verify.admin.com'; }
+      const DEFAULT_CLOUD_CONFIG = {"baseUrl":"https://primetech-institute.github.io/","sbUrl":"https://kqptlnmpntzuiwrbtmhj.supabase.co","sbKey":"sb_publishable_HKYK8Oh2ZeFc2FJLxPUCMA_cJZcTM3P","showFeePublic":false,"requireLock":true,"adminTriggerCode":"verify.admin.com","adminPassHash":"ptkdf2$12000$579eb5eb9b65a2c0b747778cd9b80ae2$e75468132bf536d47320d657f0139613f8b5732c9d05a39be39fc15a7ec08178","adminGmail":"","ownerId":"PT-SHEHAN-01","ownerName":"Md. Shehan Khan","ownerDesignation":"Founder & Managing Director","ownerAddress":"Gazipur, Dhaka","ownerPhoto":"","ownerSignature":"","ownerIdCardImg":"","ownerIdCardPdf":"","ownerCardNonce":"OWNER-SEAL","ownerRemoved":false,"allowAdminsRemoveOwner":false,"subAdmins":[],"formerAdmins":[],"lastAdminSeq":0,"usedAdminIds":[],"usedAdminSerials":[],"welcomeDismissedMap":{},"correctionFee":500,"bkashNumber":"01700-000000","nagadNumber":"01800-000000","rocketNumber":"01900-000000","customAccounts":[],"recordedClasses":[],"driveSlots":[],"promoAds":[{"id":"PROMO-DEFAULT-1","title":"Prime Tech Technical Institute — Industrial Automation & Technical Training","badge":"Prime Tech Showcase","youtubeUrl":"https://www.youtube.com/watch?v=M7lc1UVf-VE","youtubeId":"M7lc1UVf-VE","active":true,"createdAt":1796997085589}],"ghRepo":"primetech-institute/primetech-institute.github.io","ghBranch":"main","ghPath":"index.html","ownerTokenVault":"__pt_ov1:7c548fd184128696:3e336441815b9713c3d02bd4958c4001:TsQbhb9b6rkHkM94bGMoMWnbod+Gt7LkHmJMQ5Fhd2AplNAMedYIRvDGs4FpRtfnLi+LjATnILHvmQINYphZzTqKrPQ8Rrp0DnKYloyc3KIPfUjRmYYYor7bqhTZj37m/fsqv77MvcnIHyKqzm0isOMHAWpozUJ/Ag09gM0q6wMjiNU11vCwRV4XSc+JO4QYdHLdzNgv6+UKYbkLaaePjsfL0R96JVEg1AYDVZ+o4tqA1zBPGneGGp300N+yGtNyBnELeUDlDI9vvj72ZOksLq0SI8cVNmEih+TCA8garF7ahfqUan+qKjyafKtDvrqE4wiWwAVLADoI0Fb8PA=="};
       /* __HOSTED_CONFIG_END__ */
       let settings = Object.assign({}, DEFAULT_CLOUD_CONFIG);
 
@@ -6163,32 +6135,12 @@
       /* __ENCRYPTED_VAULT_START__ */
       const ENCRYPTED_SEED_VAULT = "";
       const PUBLIC_VERIFIED_SEED = [];
-      const PUBLIC_STATS_SEED = { total: 0, verified: 0, pending: 0, certs: 0 };
-      const DEFAULT_SITE_CONTENT = {
-        about: {
-          who: 'Prime Tech is a specialized technical training institute dedicated to practical electrical engineering, industrial automation, and modern engineering software skills.',
-          work: 'We deliver hands-on training in PLC programming, VFD & motor control, AutoCAD electrical design, substation engineering, and real-world project assessments with QR-verified certification.',
-          goal: 'Our mission is to bridge the gap between academic theory and industrial practice, empowering students to build job-ready technical careers.'
-        },
-        courses: [
-          {
-            id: 'crs_1',
-            title: 'Industrial Automation & PLC Programming',
-            topics: ['PLC Ladder Logic & Wiring', 'VFD (Variable Frequency Drive) Control', 'HMI & SCADA Interfacing', 'Motor Control & Relay Logic', 'Industrial Sensor Integration'],
-            pdfs: [{ title: 'Automation & PLC Module Syllabus', pdf: null }]
-          },
-          {
-            id: 'crs_2',
-            title: 'Electrical Installation & Substation Design',
-            topics: ['Single & Three-Phase Wiring', 'Substation Layout & Switchgear', 'Transformer & Busbar Protection', 'AutoCAD Electrical Drawing', 'Power Factor & Load Calculation'],
-            pdfs: [{ title: 'Electrical & Substation Module Syllabus', pdf: null }]
-          }
-        ]
-      };
+      const PUBLIC_STATS_SEED = {"total":0,"verified":0,"pending":0,"certs":0};
+      const DEFAULT_SITE_CONTENT = {"about":{"who":"Prime Tech is a specialized technical training institute dedicated to practical electrical engineering, industrial automation, and modern engineering software skills.","work":"We deliver hands-on training in PLC programming, VFD & motor control, AutoCAD electrical design, substation engineering, and real-world project assessments with QR-verified certification.","goal":"Our mission is to bridge the gap between academic theory and industrial practice, empowering students to build job-ready technical careers."},"courses":[{"id":"crs_1","title":"Industrial Automation & PLC Programming","topics":["PLC Ladder Logic & Wiring","VFD (Variable Frequency Drive) Control","HMI & SCADA Interfacing","Motor Control & Relay Logic","Industrial Sensor Integration"],"pdfs":[{"title":"Automation & PLC Module Syllabus","pdf":null}]},{"id":"crs_2","title":"Electrical Installation & Substation Design","topics":["Single & Three-Phase Wiring","Substation Layout & Switchgear","Transformer & Busbar Protection","AutoCAD Electrical Drawing","Power Factor & Load Calculation"],"pdfs":[{"title":"Electrical & Substation Module Syllabus","pdf":null}]}]};
       /* __ENCRYPTED_VAULT_END__ */
       /* __FULL_BACKUP_START__ */
-      window.__PRIMETECH_FULL_BACKUP__ = null;
-      window.__PT_ACTIVE_RELEASE_TS__ = 1797008200000;
+      window.__PRIMETECH_FULL_BACKUP__ = "__pt_v2:993c819e5c5ccd9e:b8786f7aa2e85fb27978ced102b9b474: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";
+      window.__PT_ACTIVE_RELEASE_TS__ = 1797013765918;
       /* __FULL_BACKUP_END__ */
 
       const SITE_CONTENT_KEY = 'primetech_site_content_v1';
